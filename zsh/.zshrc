@@ -33,7 +33,7 @@ function y() {
 }
 
 # ctf-skills python setup
-[[ -n $CLAUDECODE ]] && source ~/.ctf-tools/venv/bin/activate
+[[ -n $CLAUDECODE ]] && source ~/.venvs/ctf/bin/activate
 
 # Prompt and plugins
 eval "$(starship init zsh)"
@@ -41,3 +41,8 @@ source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh   # keep last
 
 export PATH=$PATH:/home/zhen/.spicetify
+alias pythonctf-active="source ~/.venvs/ctf/bin/activate"
+alias pythonctf="~/.venvs/ctf/bin/python"
+
+# Keep the laptop awake with the lid closed (Ctrl-C to stop)
+alias stayawake='systemd-inhibit --what=handle-lid-switch:sleep:idle --who=stayawake --why="Keep running with lid closed" --mode=block sleep infinity'

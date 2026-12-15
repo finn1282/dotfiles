@@ -24,6 +24,7 @@ hl.bind(mod .. " + slash", hl.dsp.exec_cmd(scripts .. "keybind-cheatsheet.sh"), 
 -- ===== Windows =====
 hl.bind(mod .. " + Q", hl.dsp.window.close(),                      { description = "Close focused window" })
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
+hl.bind(mod .. " + SHIFT + V", hl.dsp.window.pin({action = "toggle"}), { description = "Pin floating window" })
 -- hl.bind(mod .. " + F", hl.dsp.fullscreen(), { description = "Toggle fullscreen" })
 -- hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"), { description = "Toggle split direction" })
 
