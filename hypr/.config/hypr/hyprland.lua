@@ -72,6 +72,15 @@ hl.config({
         background_color = c.surface,
         font_family = "Inter",
         focus_on_activate = true,
+        enable_swallow = true,
+        swallow_regex = "^(kitty)$",
+        -- Don't swallow kitty while it runs Claude Code: GUI apps its tools
+        -- launch (Playwright Chromium, jadx-gui, Ghidra...) get their own window.
+        -- Matches the kitty title, which shell integration sets to the command
+        -- ("claude ..."); needs CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1 so Claude
+        -- doesn't overwrite it (set in ~/.claude/settings.json "env").
+        -- Hyprland full-matches this against the whole title, hence the ".*".
+        swallow_exception_regex = "claude.*",
     },
 })
 
@@ -145,6 +154,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --watch cliphist store")
     hl.exec_cmd("wl-clip-persist --clipboard regular")
     hl.exec_cmd("fcitx5 -d")
+    -- Windows opened by Claude Code's tools go to the workspace of its kitty
+    hl.exec_cmd("~/.config/hypr/scripts/follow-launcher.py")
 end)
 
 require("./keybinds.lua")
