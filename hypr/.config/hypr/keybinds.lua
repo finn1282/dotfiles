@@ -37,6 +37,10 @@ hl.bind(mod .. " + PRINT",   hl.dsp.exec_cmd(scripts .. "screenshot.sh region"),
 hl.bind("PRINT",             hl.dsp.exec_cmd(scripts .. "screenshot.sh screen"), { description = "Screenshot full screen -> file + clipboard" })
 hl.bind("SHIFT + PRINT",     hl.dsp.exec_cmd(scripts .. "screenshot.sh window"), { description = "Screenshot active window -> file + clipboard" })
 
+-- ===== Screen recording (press again to stop) =====
+hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd(scripts .. "record.sh region"), { description = "Record region (toggle) -> ~/Videos/Recordings" })
+hl.bind(mod .. " + CTRL + R",  hl.dsp.exec_cmd(scripts .. "record.sh screen"), { description = "Record full screen (toggle) -> ~/Videos/Recordings" })
+
 -- ===== Clipboard history =====
 hl.bind(mod .. " + period", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p ' ' | cliphist decode | wl-copy"), { description = "Clipboard history" })
 
