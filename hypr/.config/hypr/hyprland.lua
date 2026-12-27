@@ -107,9 +107,10 @@ hl.config({
     input = {
         kb_layout = "us",
         follow_mouse = 1,
-        sensitivity = 0.2,
+        sensitivity = 0.1,
         accel_profile = "flat",
         touchpad = {
+            scroll_factor = 0.1,
             natural_scroll = true,
             tap_to_click = true,
             disable_while_typing = true,
