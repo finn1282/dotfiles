@@ -1,6 +1,8 @@
+arduino-ide-bin
+brave-bin
+claude-code
 claude-desktop
 leaf-markdown-viewer-bin
 sddm-silent-theme
 spotify
 whitesur-icon-theme
-brave-bin

@@ -2,7 +2,9 @@
 adw-gtk-theme
 alsa-ucm-conf
 alsa-utils
+arduino-cli
 ark
+azure-cli
 base
 base-devel
 bat
@@ -15,6 +17,9 @@ btop
 cliphist
 cmake
 dconf
+docker
+docker-buildx
+docker-compose
 dolphin
 dosfstools
 e2fsprogs
@@ -29,6 +34,7 @@ ffmpegthumbnailer
 ffmpegthumbs
 fprintd
 fwupd
+gimp
 git
 github-cli
 gnome-keyring
@@ -59,6 +65,7 @@ linux-firmware
 linux-lts
 lm_sensors
 man-db
+man-pages
 matugen
 mesa-utils
 mpv
@@ -68,6 +75,7 @@ noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
 noto-fonts-extra
+npm
 nwg-look
 openssh
 pamixer
@@ -89,6 +97,8 @@ qt6-wayland
 qt6ct
 reflector
 rofi
+rofi-calc
+rsync
 sddm
 slurp
 sof-firmware

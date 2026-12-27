@@ -95,8 +95,10 @@ step_system() {
 
 step_sddm() {
     say "GRUB Tokyo Night"
-    sudo cp -r "$DOTS/system/tokyo-night" /boot/grub/themes
+    sudo mkdir -p /boot/grub/themes
+    sudo cp -r "$DOTS/system/tokyo-night" /boot/grub/themes/
     sudo sed -i 's|^#\?GRUB_THEME=.*|GRUB_THEME="/boot/grub/themes/tokyo-night/theme.txt"|' /etc/default/grub
+    sudo grub-mkconfig -o /boot/grub/grub.cfg
 
     say "SDDM login screen (SilentSDDM)"
     local theme=/usr/share/sddm/themes/silent
@@ -173,7 +175,7 @@ step_ctf() {
             sudo bash "$tmp/strap.sh"
             rm -rf "$tmp"
         else
-            warn "Skipping BlackArch; burpsuite, zsteg and stegsolve will fail to install"
+            warn "Skipping BlackArch; yay will try the AUR for android-apktool, burpsuite and pcapfix instead"
         fi
     fi
     sudo pacman -Syu --noconfirm

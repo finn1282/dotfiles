@@ -14,7 +14,7 @@ Desktop:
 | File Manager | Dolphin + Yazi |
 | Look | Inter + JetBrains Mono, WhiteSur icons, Adwaita cursor, adw-gtk3-dark, Kvantum |
 | Login Screen | SDDM + SilentSDDM theme |
-| Browser | Vivaldi |
+| Browser | Brave |
 | Music | Spotify + Spicetify |
 | MD + LaTeX Viewer | Leaf |
 | Other Apps | Claude desktop |
@@ -67,7 +67,7 @@ timedatectl set-ntp true
 
 4. Change to nearby mirror with reflector:
 ```bash
-reflector --country Singapore/Malaysia --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+reflector --country Singapore,Malaysia --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
 ````
 
 5. Edit `/etc/pacman.conf` and uncomment `Color` and ``ParallelDownloads = 5``
@@ -95,7 +95,7 @@ w # write changes
 2. Format:
 ```bash
 mkfs.fat -F32 /dev/nvme0n1p1
-mkfx.ext4 /dev/nvme0n1p2
+mkfs.ext4 /dev/nvme0n1p2
 ```
 
 3. Mount root partition and EFI:
@@ -234,20 +234,13 @@ sudo swapon /swapfile
 echo '/swapfile none swap defaults,pri=10 0 0' | sudo tee -a /etc/fstab
 ```
 
-## 2. Install GRUB theme
-
-3. edit grub file, change `#GRUB_THEME=` to `GRUB_THEME="/boot/grub/themes/tokyo-night/theme.txt"`
+5. Check that hibernation can resume. The swapfile is only for hibernation, and the boot image has to know how to load it back:
 ```bash
-sudo vim /etc/default/grub
+grep ^HOOKS /etc/mkinitcpio.conf   # must contain: systemd
 ```
+With the `systemd` hook there is nothing to add: systemd saves the swapfile's location in a UEFI variable and finds it at boot. If the line has `udev` instead, replace `udev` with `systemd` and `keymap consolefont` with `sd-vconsole`, then run `sudo mkinitcpio -P`.
 
-5. change config then reboot
-
-```bash
-sudo grub-mkconfig -o /boot/grub/grub.cfg
-```
-
-## 3. Install dotfiles
+## 2. Install dotfiles
 1. Clone the repo:
 ```bash
 git clone https://github.com/finn1282/dotfiles ~/dotfiles
@@ -265,13 +258,13 @@ It must live at `~/dotfiles`, because the palette config writes there
 | Step       | What it does                                                                                                                                                                                                                                                                  |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages` | Your real package list plus swaync, swayosd, Inter, adw-gtk3, stow, fwupd, udisks2, bolt (Thunderbolt), wireless-regdb; bootstraps yay. Anything not in the official repos goes to yay instead of stopping the run                                                            |
-| `aur`      | Zen, Brave, Spotify, WhiteSur icons, SilentSDDM theme, Leaf markdown viewer, Claude desktop, Claude Code, and the Ghidra and Playwright MCP servers                                                                                                                           |
+| `aur`      | Brave, Spotify, WhiteSur icons, SilentSDDM theme, Leaf markdown viewer, Claude desktop, Claude Code, Arduino IDE |
 | `system`   | Audio-pop fix, TLP 75–80% charge limit, lid suspend, zram, Malaysian Wi-Fi region, Bluetooth off at boot, SDDM set to SilentSDDM, fprintd stop timeout (5 s), weekly SSD TRIM, fwupd pointed at /efi, services (incl. NetworkManager-dispatcher for tlp-rdw), wireshark group |
-| `sddm`     | Copies your wallpaper and login-screen config into the SilentSDDM theme. Preview it before rebooting: cd /usr/share/sddm/themes/silent && ./test.sh                                                                                                                           |
+| `sddm`     | Installs the GRUB Tokyo Night theme and rebuilds the GRUB menu, then copies your wallpaper and login-screen config into the SilentSDDM theme. Preview it before rebooting: cd /usr/share/sddm/themes/silent && ./test.sh |
 | `stow`     | Links every config into `~/.config`; any file in the way is moved to `~/.dotfiles-backup/`                                                                                                                                                                                    |
 | `theme`    | GTK/icon/font settings and the Adwaita cursor; installs Spicetify with its official script (the AUR spicetify-cli build fails) and applies the palette theme                                                                                                                  |
 | `ctf`      | Asks for the BlackArch SHA1, adds the repo, installs your CTF tools and wordlists                                                                                                                                                                                             |
-| `pipx`     | pwntools, git-dumper, ida-pro-mcp                                                                                                                                                                                                                                             |
+| `pipx`     | Installs whatever is listed in `packages/pipx.txt` (empty right now) |
 4. Reboot, then log in to Hyprland from SDDM
 
 # Part 3 - After First Login
@@ -281,7 +274,7 @@ fwupdmgr refresh && fwupdmgr update
 ```
 
 2. Enroll fingerprint, not as sudo: `fprintd-enroll`. Then test with `fprintd-verify`.
-3. Spotify: open it once, login, close it, then run `spicetiy backup apply`
+3. Spotify: open it once, login, close it, then run `spicetify backup apply`
 4. Chinese input: `fcitx5-configtool` should already list Pinyin (your config is in the repo). Switch with **Ctrl+Space**.
 5. Check the mute keys. `aplay -l` should show your sound card as `PCH` (it did on your current install). If F1/F4 light up out of step with the sound, run `~/.config/hypr/scripts/audio-mute.sh output` once to resync.
 
@@ -314,8 +307,9 @@ fwupdmgr refresh && fwupdmgr update
 nmcli connection add type wifi ifname <NetworkInterface> \
 con-name <ProfileName> ssid <SSID> wifi-sec.key-mgmt wpa-eap \
 802-1x.eap peap \
-802.1x.phase2-auth mschapv2 \
-802.1x.identity "<username>" \
-802.1x.password "<password>" \
+802-1x.phase2-auth mschapv2 \
+802-1x.identity "<username>" \
+802-1x.password "<password>"
+
 nmcli connection up "<ProfileName>"
 ```
