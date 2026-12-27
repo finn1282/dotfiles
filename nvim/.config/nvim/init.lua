@@ -112,3 +112,40 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.keymap.set("n", "<leader>i", function() run_python(true) end, { buffer = args.buf, desc = "Run with input.txt" })
     end,
 })
+
+-- ===== Markdown: continue lists on Enter =====
+-- Enter on an empty item ends the list
+local function list_enter()
+    local line = vim.api.nvim_get_current_line()
+    local col = vim.api.nvim_win_get_cursor(0)[2]
+
+    local indent, marker, space, text = line:match("^(%s*)([-*+])(%s+)(.*)$")
+    if not marker then
+        local num, delim
+        indent, num, delim, space, text = line:match("^(%s*)(%d+)([.)])(%s+)(.*)$")
+        if not num then return "<CR>" end
+        marker = (tonumber(num) + 1) .. delim
+    end
+
+    -- cursor is before the item's text: plain Enter
+    if col < #line - #text then return "<CR>" end
+
+    local box, rest = text:match("^(%[[ xX]%]%s+)(.*)$")
+    if box then text = rest end
+
+    -- "_ stops the deleted marker from replacing the clipboard
+    if text == "" then return '<Esc>0"_DA' end
+
+    -- autoindent already copies the indent
+    return "<CR>" .. marker .. space .. (box and "[ ] " or "")
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function(args)
+        -- not an expr map: those can run before fast-typed text is in the buffer
+        vim.keymap.set("i", "<CR>", function()
+            vim.api.nvim_feedkeys(vim.keycode(list_enter()), "ni", false)
+        end, { buffer = args.buf, desc = "Continue list" })
+    end,
+})
