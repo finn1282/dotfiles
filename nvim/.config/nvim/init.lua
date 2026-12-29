@@ -34,7 +34,7 @@ opt.termguicolors = true        -- 24-bit color
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Flash yanked text",
     callback = function()
-        (vim.hl or vim.highlight).on_yank({ timeout = 150 })
+        vim.hl.hl_op({ timeout = 150 })
     end,
 })
 
